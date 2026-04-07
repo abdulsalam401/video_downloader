@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "video_downloader_app",
-    "slug": "video_downloader_app",
+    "slug": "videodownloaderapp",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -13,18 +13,32 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Video Downloader requires access to save downloaded media to your library.",
+        "NSPhotoLibraryAddUsageDescription": "Video Downloader requires access to save downloaded media to your library."
+      }
     },
     "android": {
+      "package": "com.user.videodownloader",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": ["READ_EXTERNAL_STORAGE", "WRITE_EXTERNAL_STORAGE"]
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-video"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "f0b75fec-5aaa-42c7-9d88-512ae056c092"
+      }
     }
   }
 }

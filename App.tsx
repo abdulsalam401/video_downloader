@@ -1,20 +1,21 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { Provider as PaperProvider, MD3LightTheme, MD3DarkTheme } from 'react-native-paper';
+import RootNavigator from './src/navigation/RootNavigator';
+import { useSettingsStore } from './src/store/settingsStore';
 
 export default function App() {
+  const isDarkMode = useSettingsStore((state) => state.isDarkMode);
+  
+  const paperTheme = isDarkMode 
+    ? { ...MD3DarkTheme, colors: { ...MD3DarkTheme.colors, primary: '#bb86fc' } } 
+    : { ...MD3LightTheme, colors: { ...MD3LightTheme.colors, primary: '#6200ee' } };
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      <PaperProvider theme={paperTheme}>
+        <RootNavigator />
+      </PaperProvider>
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
