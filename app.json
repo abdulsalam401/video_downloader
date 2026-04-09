@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "video_downloader_app",
-    "slug": "videodownloaderapp",
+    "slug": "videodownloader-tvzysp2cmqwgvhzgd4ex",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -33,11 +33,19 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "expo-video"
+      "expo-video",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow Video Downloader to save videos to your gallery.",
+          "savePhotosPermission": "Allow Video Downloader to save videos to your gallery.",
+          "isAccessMediaLocationEnabled": true
+        }
+      ]
     ],
     "extra": {
       "eas": {
-        "projectId": "f0b75fec-5aaa-42c7-9d88-512ae056c092"
+        "projectId": "83bdbe3b-8b5d-4712-9fd6-669dc4ef8642"
       }
     }
   }
