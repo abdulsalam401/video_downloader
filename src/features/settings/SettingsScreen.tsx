@@ -23,15 +23,6 @@ export default function SettingsScreen() {
           left={props => <List.Icon {...props} icon="database" />}
         />
       </List.Section>
-
-      <List.Section>
-        <List.Subheader>Providers</List.Subheader>
-        <List.Item
-          title="Mock Private Source"
-          description="Enabled"
-          left={props => <List.Icon {...props} icon="api" />}
-        />
-      </List.Section>
     </View>
   );
 }

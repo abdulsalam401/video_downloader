@@ -1,14 +1,14 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { VideoMetadata, VideoStream } from '../api/IVideoProvider';
+import { VideoMetadata, VideoFormat } from '../types/provider.interface';
 
 export type DownloadStatus = 'idle' | 'fetching_metadata' | 'downloading' | 'paused' | 'completed' | 'error';
 
 export interface IDownloadJob {
   id: string;
   metadata: VideoMetadata;
-  selectedStream: VideoStream;
+  selectedStream: VideoFormat;
   status: DownloadStatus;
   progress: number;
   downloadedBytes: number;
